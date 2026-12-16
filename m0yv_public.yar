@@ -11,7 +11,7 @@
        ZIP (customXml/*.xml, vbaProject.bin); the ZIP container compresses them.
      - Rules marked "decoded" match the decoded payload / memory, not files at rest.
 
-   Author : malware-lab
+   Author : @thanhnd993
    License: Detection Rule License (DRL) 1.1 - https://github.com/Neo23x0/signature-base/blob/master/LICENSE
 */
 
@@ -21,7 +21,7 @@ rule MAL_Virus_M0yv_PE_UPX1_RWX_Section
 {
     meta:
         description = "Virus.M0yv infection marker: PE section named UPX1 with RWX flags (0xE0000040) but no UPX0 section (not a real UPX-packed file)"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         score = 70
@@ -41,7 +41,7 @@ rule MAL_Virus_M0yv_PE64_Variant_ee107409
 {
     meta:
         description = "PE64 infected by Virus.M0yv: decryptor constants placed in .text int3 padding (variant-specific, the decryptor is polymorphic)"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         hash = "ee10740963f026954e3fad3881a00fa36f77d56fabd21cf7478ded1a24059b8d"
@@ -63,7 +63,7 @@ rule MAL_Virus_M0yv_PE32_Build_BD000
 {
     meta:
         description = "PE32 infected by Virus.M0yv: scattered decryptor stub and loader call (build with body size 0xBD000, loader offset 0x61938)"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         hash = "731e40e5bae0fe9ba05368d5c004b605c0c9af55112db801cf7c9e49133235f6"
@@ -85,7 +85,7 @@ rule MAL_Virus_M0yv_Stage2_x64_DLL
 {
     meta:
         description = "Virus.M0yv stage-2 x64.dll, raw (PNG magic header) or repaired PE"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         imphash = "6f7e39e21c64a2f0104ab5a2b1b5eb94"
@@ -108,7 +108,7 @@ rule MAL_Virus_M0yv_Stage2_x86_DLL
 {
     meta:
         description = "Virus.M0yv stage-2 x86.dll (32-bit) carried inside the Office payload, raw (PNG magic header) or repaired PE"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-15"
         family = "Virus.M0yv"
         hash = "828f8321e205e6cef0aa10e5d106fb6bc917fd4b899fae4f14c071c6244039de"
@@ -130,7 +130,7 @@ rule MAL_Virus_M0yv_Office_CustomUI_Zip
 {
     meta:
         description = "OOXML document containing the fixed 159-byte M0yv customUI.xml (onLoad=OnRibbonLoad), matched via ZIP central directory CRC32 0xBBB49E00 + size; survives Word re-save. Scan the original file."
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-15"
         family = "Virus.M0yv"
         score = 80
@@ -147,7 +147,7 @@ rule MAL_Virus_M0yv_Office_CustomXml_Payload
 {
     meta:
         description = "M0yv Office infection: base64, BMP-wrapped shellcode loader stored in a customXml part. Scan the extracted customXml/*.xml part."
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         score = 85
@@ -163,7 +163,7 @@ rule MAL_Virus_M0yv_Office_VBA_Loader
 {
     meta:
         description = "vbaProject.bin with the compiled M0yv loader (OnRibbonLoad -> CustomXMLParts -> RtlMoveMemory/VirtualProtect/CreateThread). Scan the extracted vbaProject.bin or legacy OLE documents."
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-15"
         family = "Virus.M0yv"
         score = 75
@@ -184,7 +184,7 @@ rule MAL_Virus_M0yv_Shellcode_Decoded
 {
     meta:
         description = "M0yv Office loader shellcode (decoded BMP payload or memory)"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         score = 80
@@ -199,7 +199,7 @@ rule MAL_Virus_M0yv_Polyglot_BMP_Header
 {
     meta:
         description = "Decoded M0yv BMP/shellcode polyglot: 'BM' + jmp, x86/x64 branch via 0x48 (dec eax / REX prefix) at offset 0x36 (decoded payload or memory)"
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-15"
         family = "Virus.M0yv"
         score = 80
@@ -215,7 +215,7 @@ rule HUNT_Virus_M0yv_Office_Layout
 {
     meta:
         description = "Hunting: OOXML document with customXml/customXml1.xml and customUI/customUI.xml parts (M0yv layout). Legitimate add-ins use this layout too - review hits manually."
-        author = "malware-lab"
+        author = "@thanhnd993"
         date = "2026-12-13"
         family = "Virus.M0yv"
         score = 50
